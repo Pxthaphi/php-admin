@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: frontend_admin_php
+    restart: always
+    volumes:
+      - ./php:/var/www/html
+    expose:
+      - "80"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend-admin.rule=Host(`admin.intern-studio.com`)"
+      - "traefik.http.routers.frontend-admin.entrypoints=web,websecure"
+      - "traefik.http.routers.frontend-admin.tls=true"
+      - "traefik.http.routers.frontend-admin.tls.certresolver=letsencrypt"
+    networks:
+      - backend_net
+
+networks:
+  backend_net:
+    external: true
