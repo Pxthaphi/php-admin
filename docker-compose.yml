@@ -11,12 +11,6 @@ services:
       - ./php:/var/www/html
     expose:
       - "80"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.frontend-admin.rule=Host(`admin.intern-studio.com`)"
-      - "traefik.http.routers.frontend-admin.entrypoints=web,websecure"
-      - "traefik.http.routers.frontend-admin.tls=true"
-      - "traefik.http.routers.frontend-admin.tls.certresolver=letsencrypt"
     networks:
       - backend_net
 
